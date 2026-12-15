@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuesioner Penilaian Kemungkinan & Dampak Risiko — Kecamatan Pancoran Mas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .rating-btn {
+            transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .rating-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Clean print styling so respondents can save their filled summary as PDF */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Official Banner / Header -->
+    <header class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white shadow-md border-b-4 border-amber-500 no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="bg-amber-500/20 border border-amber-400/40 p-2.5 rounded-xl shrink-0 mt-0.5 sm:mt-0">
+                        <i data-lucide="file-spreadsheet" class="w-7 h-7 text-amber-400"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">
+                            <span>Pemerintah Kota Depok</span>
+                            <span>•</span>
+                            <span>Form 3.c Identifikasi & Analisis Risiko</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-bold leading-snug tracking-tight text-white">
+                            Kuesioner Penilaian Kemungkinan & Dampak Risiko Operasional
+                        </h1>
+                        <p class="text-xs sm:text-sm text-blue-200 mt-0.5">
+                            Kecamatan Pancoran Mas, Kota Depok • Tahun Penilaian 2027 (Periode Renstra 2025–2029)
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 self-start md:self-center bg-white/10 border border-white/15 px-3 py-2 rounded-xl text-xs text-blue-100">
+                    <i data-lucide="book-open" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    <span>Perdep No. 4/2019 (Tabel 2.4 & 2.9) • Perwal No. 58/2022</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Progress & Mode Bar (Hidden during print) -->
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold shrink-0">
+                    <i data-lucide="check-square" class="w-4 h-4"></i>
+                </span>
+                <div>
+                    <span class="font-bold text-slate-800">Mode Pengisian Form Mandiri</span>
+                    <span class="hidden sm:inline text-slate-500"> — Tanpa database; ringkasan jawaban dapat diunduh atau dicetak (PDF) setelah selesai.</span>
+                </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 px-3 py-1.5 bg-slate-50 rounded-xl border border-slate-200/80 shrink-0">
+                <span class="text-xs font-medium text-slate-500">Item Lengkap (K & D):</span>
+                <div class="flex items-center gap-2">
+                    <div class="w-24 h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progressBarFill" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <span id="progressText" class="text-xs font-bold text-blue-700">0 / 9</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collapsible Scale Guide Panel -->
+        <section class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden no-print">
+            <button type="button" onclick="toggleGuide()" class="w-full px-4 sm:px-6 py-3.5 bg-blue-50/70 hover:bg-blue-50 flex items-center justify-between text-left transition-colors">
+                <div class="flex items-center gap-2.5">
+                    <span class="bg-blue-600 text-white p-1.5 rounded-lg">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                    </span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-800">Panduan Skala Penilaian Kemungkinan & Dampak (Rating 1–5)</h2>
+                        <p class="text-xs text-slate-500 hidden sm:block">Acuan kriteria Perdep No. 4/2019 (Tabel 2.4 & Tabel 2.9) dan Level Matriks Perwal Kota Depok No. 58/2022</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-white px-2.5 py-1 rounded-md border border-blue-200">
+                    <span id="guideToggleText">Sembunyikan</span>
+                    <i id="guideChevron" data-lucide="chevron-up" class="w-4 h-4 transition-transform duration-200"></i>
+                </div>
+            </button>
+
+            <div id="guideContent" class="p-4 sm:p-5 border-t border-slate-200 bg-white space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                        <button type="button" id="guideTabLikelihoodBtn" onclick="switchGuideTab('likelihood')"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white transition">
+                            1. Skala Kemungkinan (Tabel 2.4)
+                        </button>
+                        <button type="button" id="guideTabImpactBtn" onclick="switchGuideTab('impact')"
+                            class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+                            2. Skala Dampak (Tabel 2.9)
+                        </button>
+                    </div>
+                    <div class="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5">
+                        <span class="font-semibold text-slate-700">Level (K × D):</span>
+                        <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 font-bold">1–3 Sangat Rendah</span>
+                        <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">4–6 Rendah</span>
+                        <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">8–12 Sedang</span>
+                        <span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 font-bold">15–16 Tinggi</span>
+                        <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold">20–25 Sangat Tinggi</span>
+                    </div>
+                </div>
+
+                <!-- Guide 1: Likelihood -->
+                <div id="guidePanelLikelihood" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-sm">1</span>
+                            <span class="text-[11px] font-bold uppercase text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">Skala 1</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Hampir Tidak Terjadi</div>
+                        <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+                            <div>• Peluang: <span class="font-semibold text-slate-800">&le; 5%</span></div>
+                            <div>• Frekuensi: <span class="font-semibold text-slate-800">&lt; 2x / tahun</span></div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-teal-200 bg-teal-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-teal-600 text-white font-bold text-sm">2</span>
+                            <span class="text-[11px] font-bold uppercase text-teal-700 bg-teal-100 px-2 py-0.5 rounded">Skala 2</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Jarang Terjadi</div>
+                        <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+                            <div>• Peluang: <span class="font-semibold text-slate-800">&gt; 5% – 10%</span></div>
+                            <div>• Frekuensi: <span class="font-semibold text-slate-800">2 – 5x / tahun</span></div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm">3</span>
+                            <span class="text-[11px] font-bold uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded">Skala 3</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Kadang Terjadi</div>
+                        <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+                            <div>• Peluang: <span class="font-semibold text-slate-800">&gt; 10% – 20%</span></div>
+                            <div>• Frekuensi: <span class="font-semibold text-slate-800">6 – 9x / tahun</span></div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-orange-200 bg-orange-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-orange-600 text-white font-bold text-sm">4</span>
+                            <span class="text-[11px] font-bold uppercase text-orange-800 bg-orange-100 px-2 py-0.5 rounded">Skala 4</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Sering Terjadi</div>
+                        <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+                            <div>• Peluang: <span class="font-semibold text-slate-800">&gt; 20% – 50%</span></div>
+                            <div>• Frekuensi: <span class="font-semibold text-slate-800">10 – 12x / tahun</span></div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-sm">5</span>
+                            <span class="text-[11px] font-bold uppercase text-rose-800 bg-rose-100 px-2 py-0.5 rounded">Skala 5</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Hampir Pasti Terjadi</div>
+                        <div class="text-xs text-slate-600 mt-1 space-y-0.5">
+                            <div>• Peluang: <span class="font-semibold text-slate-800">&gt; 50%</span></div>
+                            <div>• Frekuensi: <span class="font-semibold text-slate-800">&gt; 12x / tahun</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Guide 2: Impact -->
+                <div id="guidePanelImpact" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="rounded-xl border border-sky-200 bg-sky-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-sky-600 text-white font-bold text-sm">1</span>
+                            <span class="text-[11px] font-bold uppercase text-sky-800 bg-sky-100 px-2 py-0.5 rounded">Skala 1</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Tidak Signifikan</div>
+                        <div class="text-[11px] text-slate-600 mt-1 space-y-0.5 leading-snug">
+                            <div>• Kinerja/Kegiatan: Tidak mengganggu capaian output</div>
+                            <div>• Layanan/Keuangan: Kerugian sangat kecil / tidak ada keluhan berarti</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-600 text-white font-bold text-sm">2</span>
+                            <span class="text-[11px] font-bold uppercase text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">Skala 2</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Kurang Signifikan</div>
+                        <div class="text-[11px] text-slate-600 mt-1 space-y-0.5 leading-snug">
+                            <div>• Kinerja/Kegiatan: Penundaan jadwal minor, target tetap tercapai</div>
+                            <div>• Layanan/Keuangan: Gangguan layanan terbatas & dapat segera diatasi</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-amber-200 bg-amber-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm">3</span>
+                            <span class="text-[11px] font-bold uppercase text-amber-800 bg-amber-100 px-2 py-0.5 rounded">Skala 3</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Cukup Signifikan</div>
+                        <div class="text-[11px] text-slate-600 mt-1 space-y-0.5 leading-snug">
+                            <div>• Kinerja/Kegiatan: Keterlambatan tahapan cukup mengganggu serapan</div>
+                            <div>• Layanan/Keuangan: Keluhan masyarakat cukup meluas / koreksi anggaran</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-orange-200 bg-orange-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-orange-600 text-white font-bold text-sm">4</span>
+                            <span class="text-[11px] font-bold uppercase text-orange-800 bg-orange-100 px-2 py-0.5 rounded">Skala 4</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Signifikan</div>
+                        <div class="text-[11px] text-slate-600 mt-1 space-y-0.5 leading-snug">
+                            <div>• Kinerja/Kegiatan: Sebagian output kegiatan gagal dilaksanakan</div>
+                            <div>• Layanan/Keuangan: Pelayanan publik terhenti sementara / protes warga</div>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-rose-600 text-white font-bold text-sm">5</span>
+                            <span class="text-[11px] font-bold uppercase text-rose-800 bg-rose-100 px-2 py-0.5 rounded">Skala 5</span>
+                        </div>
+                        <div class="font-bold text-sm text-slate-800">Sangat Signifikan</div>
+                        <div class="text-[11px] text-slate-600 mt-1 space-y-0.5 leading-snug">
+                            <div>• Kinerja/Kegiatan: Kegiatan batal total / tujuan utama tidak tercapai</div>
+                            <div>• Layanan/Keuangan: Dampak sistemik, kerugian besar, atau krisis kepercayaan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUESTIONNAIRE FORM SECTION -->
+        <div id="formViewSection" class="no-print">
+            <form id="riskSurveyForm" onsubmit="handleFormSubmit(event)" class="space-y-6" novalidate>
+
+                <!-- Respondent Identity Card -->
+                <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6">
+                    <div class="flex items-center gap-2.5 pb-4 mb-5 border-b border-slate-100">
+                        <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+                            <i data-lucide="user" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800">Identitas Responden</h3>
+                            <p class="text-xs text-slate-500">Isi identitas Anda untuk dicantumkan pada lembar ringkasan jawaban</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="respName" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Nama Lengkap <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="respName" required placeholder="Contoh: Budi Santoso, S.Sos"
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="respRole" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                NIP / Jabatan <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="text" id="respRole" required placeholder="Contoh: 19850101... / Kasi Ekbang"
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="respUnit" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Unit Kerja / Kelurahan <span class="text-rose-500">*</span>
+                            </label>
+                            <select id="respUnit" required
+                                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 outline-none transition">
+                                <option value="">-- Pilih Unit Kerja / Kelurahan --</option>
+                                <option value="Kecamatan Pancoran Mas">Kecamatan Pancoran Mas</option>
+                                <option value="Kelurahan Pancoran Mas">Kelurahan Pancoran Mas</option>
+                                <option value="Kelurahan Depok">Kelurahan Depok</option>
+                                <option value="Kelurahan Depok Jaya">Kelurahan Depok Jaya</option>
+                                <option value="Kelurahan Rangkapan Jaya">Kelurahan Rangkapan Jaya</option>
+                                <option value="Kelurahan Rangkapan Jaya Baru">Kelurahan Rangkapan Jaya Baru</option>
+                                <option value="Kelurahan Mampang">Kelurahan Mampang</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Risk Causes Container -->
+                <div id="questionsContainer" class="space-y-6"></div>
+
+                <!-- Submit Action Bar -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-3 text-sm text-slate-600">
+                        <i data-lucide="check-circle-2" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                        <span>Setelah selesai, Anda akan diarahkan ke <strong>Ringkasan Jawaban</strong> untuk mengunduh atau mencetak PDF.</span>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <button type="button" onclick="resetFormSelections()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
+                            Bersihkan Form
+                        </button>
+                        <button type="submit" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm shadow-xs transition">
+                            <i data-lucide="file-check" class="w-4 h-4"></i>
+                            <span>Selesai & Lihat Ringkasan</span>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- SUBMISSION SUMMARY SECTION (Shown after completing form + Printable) -->
+        <section id="summaryViewSection" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-5 sm:p-6 print-only-card space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full mb-1.5 no-print">
+                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                            <span>Formulir Selesai Diisi</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                            Ringkasan Jawaban Penilaian Risiko Operasional (Form 3.c)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Kecamatan Pancoran Mas, Kota Depok • Tahun Penilaian 2027 (Periode Renstra 2025–2029)
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition">
+                            <i data-lucide="printer" class="w-4 h-4"></i>
+                            <span>Cetak / Simpan PDF</span>
+                        </button>
+                        <button type="button" onclick="downloadSummaryCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Unduh CSV</span>
+                        </button>
+                        <button type="button" onclick="downloadSummaryJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition">
+                            <i data-lucide="file-json" class="w-4 h-4"></i>
+                            <span>Unduh JSON</span>
+                        </button>
+                        <button type="button" onclick="editCurrentSubmission()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                            <i data-lucide="edit-3" class="w-4 h-4"></i>
+                            <span>Ubah Jawaban</span>
+                        </button>
+                        <button type="button" onclick="startNewForm()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-semibold transition">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Isi Form Baru</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Respondent Summary Metadata -->
+                <div id="summaryIdentityBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/80 text-xs"></div>
+
+                <!-- Overall Averages -->
+                <div id="summaryAveragesBox" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+                <!-- Summary Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                                <th class="py-3 px-3 text-center w-11">No</th>
+                                <th class="py-3 px-3.5">Tahap & Uraian Risiko</th>
+                                <th class="py-3 px-3.5">Uraian Sebab</th>
+                                <th class="py-3 px-2.5 text-center">Skor K</th>
+                                <th class="py-3 px-2.5 text-center">Skor D</th>
+                                <th class="py-3 px-2.5 text-center">K × D</th>
+                                <th class="py-3 px-3">Level Risiko</th>
+                                <th class="py-3 px-3.5">Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTableBody" class="divide-y divide-slate-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 mt-10 no-print">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div>Identifikasi Risiko Operasional Perangkat Daerah — <strong>Kecamatan Pancoran Mas, Kota Depok</strong></div>
+            <div>Aplikasi Form Mandiri Tanpa Database</div>
+        </div>
+    </footer>
+
+    <!-- Custom Alert Modal -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+                <h3 id="modalTitle" class="font-bold text-base text-slate-800">Informasi</h3>
+                <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-5 overflow-y-auto text-sm text-slate-600 space-y-3"></div>
+            <div id="modalFooter" class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/70 flex items-center justify-end gap-2"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium no-print">
+        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">Berhasil</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. MASTER DATA: FORM 3.c RISK CAUSES (9 ITEMS)
+        // ==========================================
+        const RISK_ITEMS = [
+            {
+                id: 1,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 1",
+                risiko: "Waktu pelaksanaan kegiatan tidak sesuai dengan anggaran kas",
+                sebab: "Keterlambatan dalam persiapan pelaksanaan kegiatan",
+                dampak: "Keterlambatan pelaksanaan kegiatan"
+            },
+            {
+                id: 2,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 1",
+                risiko: "Waktu pelaksanaan kegiatan tidak sesuai dengan anggaran kas",
+                sebab: "Juknis pelaksanaan kegiatan dikeluarkan terlambat dan belum menyajikan informasi yang dibutuhkan secara lengkap",
+                dampak: "Keterlambatan pelaksanaan kegiatan"
+            },
+            {
+                id: 3,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 1",
+                risiko: "Waktu pelaksanaan kegiatan tidak sesuai dengan anggaran kas",
+                sebab: "Penolakan warga untuk pembangunan sarpras",
+                dampak: "Keterlambatan pelaksanaan kegiatan"
+            },
+            {
+                id: 4,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 1",
+                risiko: "Waktu pelaksanaan kegiatan tidak sesuai dengan anggaran kas",
+                sebab: "Kurang pemahaman pokmas terhadap peran dan fungsinya dalam pelaksanaan kegiatan",
+                dampak: "Keterlambatan pelaksanaan kegiatan"
+            },
+            {
+                id: 5,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 2",
+                risiko: "Sarana prasarana kelurahan tidak dapat dibangun",
+                sebab: "Fasos fasum di perumahan belum diserahkan ke Pemda",
+                dampak: "Kegiatan tidak dapat dilaksanakan"
+            },
+            {
+                id: 6,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 2",
+                risiko: "Sarana prasarana kelurahan tidak dapat dibangun",
+                sebab: "Tumpang tindih usulan masyarakat dengan aspirasi dewan yang dilaksanakan oleh dinas pengampu",
+                dampak: "Kegiatan tidak dapat dilaksanakan"
+            },
+            {
+                id: 7,
+                tahap: "Pembangunan Sarana dan Prasarana Kelurahan",
+                risikoCode: "Risiko 2",
+                risiko: "Sarana prasarana kelurahan tidak dapat dibangun",
+                sebab: "Tumpang tindih kegiatan dengan hibah",
+                dampak: "Kegiatan tidak dapat dilaksanakan"
+            },
+            {
+                id: 8,
+                tahap: "Pemberdayaan Masyarakat di Kelurahan",
+                risikoCode: "Risiko 3",
+                risiko: "Waktu pelaksanaan kegiatan tidak sesuai dengan anggaran kas",
+                sebab: "Anggota Pokmas yang sering berganti-ganti (dinamika di tingkat bawah)",
+                dampak: "Keterlambatan pelaksanaan kegiatan"
+            },
+            {
+                id: 9,
+                tahap: "Pemberdayaan Masyarakat di Kelurahan",
+                risikoCode: "Risiko 4",
+                risiko: "Adanya tumpukan sampah liar yang mengganggu kebersihan lingkungan",
+                sebab: "Kurangnya kesadaran masyarakat dalam menjaga kebersihan lingkungan",
+                dampak: "Lingkungan menjadi kotor dan tidak tertata rapi"
+            }
+        ];
+
+        const LIKELIHOOD_META = {
+            1: { label: "Hampir Tidak Terjadi", shortLabel: "Hampir Tdk Terjadi", badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-200", btnSelected: "bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-500/30" },
+            2: { label: "Jarang Terjadi", shortLabel: "Jarang Terjadi", badgeBg: "bg-teal-100 text-teal-800 border-teal-200", btnSelected: "bg-teal-600 text-white border-teal-600 ring-2 ring-teal-500/30" },
+            3: { label: "Kadang Terjadi", shortLabel: "Kadang Terjadi", badgeBg: "bg-amber-100 text-amber-800 border-amber-200", btnSelected: "bg-amber-500 text-white border-amber-500 ring-2 ring-amber-500/30" },
+            4: { label: "Sering Terjadi", shortLabel: "Sering Terjadi", badgeBg: "bg-orange-100 text-orange-800 border-orange-200", btnSelected: "bg-orange-600 text-white border-orange-600 ring-2 ring-orange-500/30" },
+            5: { label: "Hampir Pasti Terjadi", shortLabel: "Hampir Pasti", badgeBg: "bg-rose-100 text-rose-800 border-rose-200", btnSelected: "bg-rose-600 text-white border-rose-600 ring-2 ring-rose-500/30" }
+        };
+
+        const IMPACT_META = {
+            1: { label: "Tidak Signifikan", shortLabel: "Tdk Signifikan", badgeBg: "bg-sky-100 text-sky-800 border-sky-200", btnSelected: "bg-sky-600 text-white border-sky-600 ring-2 ring-sky-500/30" },
+            2: { label: "Kurang Signifikan", shortLabel: "Kurang Signifikan", badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-200", btnSelected: "bg-emerald-600 text-white border-emerald-600 ring-2 ring-emerald-500/30" },
+            3: { label: "Cukup Signifikan", shortLabel: "Cukup Signifikan", badgeBg: "bg-amber-100 text-amber-800 border-amber-200", btnSelected: "bg-amber-500 text-white border-amber-500 ring-2 ring-amber-500/30" },
+            4: { label: "Signifikan", shortLabel: "Signifikan", badgeBg: "bg-orange-100 text-orange-800 border-orange-200", btnSelected: "bg-orange-600 text-white border-orange-600 ring-2 ring-orange-500/30" },
+            5: { label: "Sangat Signifikan", shortLabel: "Sangat Signifikan", badgeBg: "bg-rose-100 text-rose-800 border-rose-200", btnSelected: "bg-rose-600 text-white border-rose-600 ring-2 ring-rose-500/30" }
+        };
+
+        function getRiskLevelInfo(score) {
+            if (score <= 3) return { level: "Sangat Rendah", badgeBg: "bg-sky-100 text-sky-800 border-sky-300" };
+            if (score <= 6) return { level: "Rendah", badgeBg: "bg-emerald-100 text-emerald-800 border-emerald-300" };
+            if (score <= 12) return { level: "Sedang", badgeBg: "bg-amber-100 text-amber-900 border-amber-300" };
+            if (score <= 16) return { level: "Tinggi", badgeBg: "bg-orange-100 text-orange-900 border-orange-300" };
+            return { level: "Sangat Tinggi", badgeBg: "bg-rose-100 text-rose-900 border-rose-300" };
+        }
+
+        // In-memory state only (no database / no persistent storage required)
+        let currentSelections = {};
+        let currentNotes = {};
+        let lastCompletedSubmission = null;
+        let guideVisible = true;
+
+        // ==========================================
+        // 2. INITIALIZATION & FORM RENDERING
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            renderQuestions();
+            lucide.createIcons();
+        });
+
+        function renderQuestions() {
+            const container = document.getElementById("questionsContainer");
+            container.innerHTML = "";
+
+            const groupedByTahap = {};
+            RISK_ITEMS.forEach(item => {
+                if (!groupedByTahap[item.tahap]) groupedByTahap[item.tahap] = {};
+                const riskKey = `${item.risikoCode}||${item.risiko}||${item.dampak}`;
+                if (!groupedByTahap[item.tahap][riskKey]) groupedByTahap[item.tahap][riskKey] = [];
+                groupedByTahap[item.tahap][riskKey].push(item);
+            });
+
+            let tahapIdx = 0;
+            const letters = ["A", "B", "C", "D"];
+
+            for (const [tahapName, risksObj] of Object.entries(groupedByTahap)) {
+                const letter = letters[tahapIdx++] || tahapIdx;
+                const section = document.createElement("div");
+                section.className = "bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden";
+
+                let risksHtml = "";
+                for (const [riskKey, items] of Object.entries(risksObj)) {
+                    const [risikoCode, risikoDesc, dampakDesc] = riskKey.split("||");
+
+                    const itemsHtml = items.map(item => {
+                        const sel = currentSelections[item.id] || {};
+                        const selK = sel.k || null;
+                        const selD = sel.d || null;
+                        const isComplete = Boolean(selK && selD);
+                        const noteVal = currentNotes[item.id] || "";
+
+                        const kButtons = [1, 2, 3, 4, 5].map(score => {
+                            const meta = LIKELIHOOD_META[score];
+                            const selected = selK === score;
+                            return `
+                                <button type="button" onclick="selectRating(${item.id}, 'k', ${score})"
+                                    class="rating-btn flex flex-col items-center justify-center p-2 rounded-xl border text-center cursor-pointer ${selected ? meta.btnSelected : 'bg-white hover:bg-blue-50/70 text-slate-700 border-slate-200 hover:border-blue-300'}">
+                                    <span class="text-sm font-extrabold leading-none">${score}</span>
+                                    <span class="text-[10px] font-semibold mt-1 leading-tight line-clamp-2">${meta.shortLabel}</span>
+                                </button>
+                            `;
+                        }).join("");
+
+                        const dButtons = [1, 2, 3, 4, 5].map(score => {
+                            const meta = IMPACT_META[score];
+                            const selected = selD === score;
+                            return `
+                                <button type="button" onclick="selectRating(${item.id}, 'd', ${score})"
+                                    class="rating-btn flex flex-col items-center justify-center p-2 rounded-xl border text-center cursor-pointer ${selected ? meta.btnSelected : 'bg-white hover:bg-indigo-50/70 text-slate-700 border-slate-200 hover:border-indigo-300'}">
+                                    <span class="text-sm font-extrabold leading-none">${score}</span>
+                                    <span class="text-[10px] font-semibold mt-1 leading-tight line-clamp-2">${meta.shortLabel}</span>
+                                </button>
+                            `;
+                        }).join("");
+
+                        let badgeHtml = `<span class="shrink-0 text-[11px] font-medium text-slate-400 bg-white px-2.5 py-1 rounded-full border border-slate-200">Lengkapi K & D</span>`;
+                        if (isComplete) {
+                            const riskScore = selK * selD;
+                            const riskInfo = getRiskLevelInfo(riskScore);
+                            badgeHtml = `
+                                <div class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${riskInfo.badgeBg}">
+                                    <span>K(${selK}) × D(${selD}) = ${riskScore}</span>
+                                    <span>•</span>
+                                    <span>${riskInfo.level}</span>
+                                </div>
+                            `;
+                        } else if (selK || selD) {
+                            badgeHtml = `
+                                <span class="shrink-0 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
+                                    ${selK ? `K: ${selK} (Pilih Dampak)` : `D: ${selD} (Pilih Kemungkinan)`}
+                                </span>
+                            `;
+                        }
+
+                        return `
+                            <div id="question-card-${item.id}" class="p-4 sm:p-5 rounded-xl border ${isComplete ? 'border-blue-300 bg-blue-50/15' : 'border-slate-200 bg-slate-50/40'} space-y-4">
+                                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                                    <div class="flex items-start gap-3">
+                                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg ${isComplete ? 'bg-blue-700 text-white' : 'bg-slate-200 text-slate-700'} font-bold text-xs shrink-0 mt-0.5">
+                                            ${item.id}
+                                        </span>
+                                        <div>
+                                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Penyebab Risiko #${item.id}</span>
+                                            <h4 class="text-sm sm:text-base font-bold text-slate-800 leading-snug mt-0.5">${item.sebab}</h4>
+                                        </div>
+                                    </div>
+                                    <div class="self-start sm:self-center">${badgeHtml}</div>
+                                </div>
+
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                                    <div class="bg-white p-3.5 rounded-xl border ${selK ? 'border-blue-300' : 'border-slate-200'} space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-xs font-bold text-blue-900">1. Kemungkinan Terjadi (1–5)</span>
+                                            <span class="text-[11px] font-semibold ${selK ? 'text-blue-700' : 'text-slate-400'}">
+                                                ${selK ? `${selK} — ${LIKELIHOOD_META[selK].label}` : 'Wajib dipilih'}
+                                            </span>
+                                        </div>
+                                        <div class="grid grid-cols-5 gap-1.5">${kButtons}</div>
+                                    </div>
+
+                                    <div class="bg-white p-3.5 rounded-xl border ${selD ? 'border-indigo-300' : 'border-slate-200'} space-y-2.5">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="text-xs font-bold text-indigo-900">2. Dampak Terjadi (1–5)</span>
+                                            <span class="text-[11px] font-semibold ${selD ? 'text-indigo-700' : 'text-slate-400'}">
+                                                ${selD ? `${selD} — ${IMPACT_META[selD].label}` : 'Wajib dipilih'}
+                                            </span>
+                                        </div>
+                                        <div class="grid grid-cols-5 gap-1.5">${dButtons}</div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <input type="text"
+                                        value="${escapeHtml(noteVal)}"
+                                        oninput="updateNote(${item.id}, this.value)"
+                                        placeholder="Catatan singkat / dasar penilaian untuk penyebab #${item.id} (opsional)..."
+                                        class="w-full px-3 py-1.5 text-xs bg-white rounded-lg border border-slate-200 text-slate-700 placeholder:text-slate-400 focus:border-blue-500 outline-none">
+                                </div>
+                            </div>
+                        `;
+                    }).join("");
+
+                    risksHtml += `
+                        <div class="p-5 sm:p-6 border-b last:border-b-0 border-slate-200 space-y-4">
+                            <div class="bg-amber-50/80 border-l-4 border-amber-500 px-4 py-3 rounded-r-xl flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xs font-bold uppercase tracking-wider text-amber-800">${risikoCode}</div>
+                                    <div class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${risikoDesc}</div>
+                                </div>
+                                <div class="bg-white/90 border border-amber-200/80 px-3 py-1.5 rounded-lg text-xs text-slate-700 shrink-0">
+                                    <span class="font-bold text-amber-900">Dampak Form 3.c:</span> ${dampakDesc}
+                                </div>
+                            </div>
+                            <div class="space-y-4">${itemsHtml}</div>
+                        </div>
+                    `;
+                }
+
+                section.innerHTML = `
+                    <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-sm flex items-center justify-center shrink-0">${letter}</span>
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-slate-300 font-semibold">Tahap Kegiatan</div>
+                            <h3 class="text-sm sm:text-base font-bold text-white">${tahapName}</h3>
+                        </div>
+                    </div>
+                    <div>${risksHtml}</div>
+                `;
+
+                container.appendChild(section);
+            }
+
+            updateProgressIndicator();
+        }
+
+        function selectRating(itemId, type, score) {
+            if (!currentSelections[itemId]) currentSelections[itemId] = {};
+            currentSelections[itemId][type] = score;
+            renderQuestions();
+        }
+
+        function updateNote(itemId, text) {
+            currentNotes[itemId] = text;
+        }
+
+        function updateProgressIndicator() {
+            const done = RISK_ITEMS.filter(item => {
+                const s = currentSelections[item.id];
+                return s && s.k && s.d;
+            }).length;
+            const total = RISK_ITEMS.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById("progressBarFill").style.width = `${pct}%`;
+            document.getElementById("progressText").textContent = `${done} / ${total}`;
+        }
+
+        function resetFormSelections() {
+            currentSelections = {};
+            currentNotes = {};
+            document.getElementById("riskSurveyForm").reset();
+            renderQuestions();
+            showToast("Formulir telah dibersihkan.");
+        }
+
+        // ==========================================
+        // 3. VALIDATION & SUMMARY RENDERING
+        // ==========================================
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById("respName").value.trim();
+            const role = document.getElementById("respRole").value.trim();
+            const unit = document.getElementById("respUnit").value.trim();
+
+            if (!name || !role || !unit) {
+                openModal(
+                    "Identitas Belum Lengkap",
+                    `<p>Mohon lengkapi <strong>Nama Lengkap</strong>, <strong>NIP / Jabatan</strong>, dan <strong>Unit Kerja / Kelurahan</strong> terlebih dahulu.</p>`,
+                    `<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-blue-700 text-white font-semibold text-sm">Mengerti</button>`
+                );
+                return;
+            }
+
+            const incomplete = [];
+            RISK_ITEMS.forEach(item => {
+                const s = currentSelections[item.id] || {};
+                if (!s.k || !s.d) {
+                    const missing = [];
+                    if (!s.k) missing.push("Kemungkinan");
+                    if (!s.d) missing.push("Dampak");
+                    incomplete.push({ id: item.id, missing: missing.join(" & ") });
+                }
+            });
+
+            if (incomplete.length > 0) {
+                const listHtml = incomplete.map(x => `<li><strong>Item #${x.id}</strong>: Belum memilih <em>${x.missing}</em></li>`).join("");
+                openModal(
+                    "Penilaian Belum Lengkap",
+                    `<p>Masih ada <strong>${incomplete.length} item penyebab risiko</strong> yang belum lengkap:</p>
+                     <ul class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-1 list-disc list-inside">${listHtml}</ul>`,
+                    `<button type="button" onclick="closeModalAndScroll(${incomplete[0].id})" class="px-4 py-2 rounded-xl bg-blue-700 text-white font-semibold text-sm">Lengkapi Item #${incomplete[0].id}</button>`
+                );
+                return;
+            }
+
+            const itemsDetail = RISK_ITEMS.map(item => {
+                const k = Number(currentSelections[item.id].k);
+                const d = Number(currentSelections[item.id].d);
+                const score = k * d;
+                const levelInfo = getRiskLevelInfo(score);
+                return {
+                    id: item.id,
+                    tahap: item.tahap,
+                    risikoCode: item.risikoCode,
+                    risiko: item.risiko,
+                    sebab: item.sebab,
+                    dampakForm3c: item.dampak,
+                    kemungkinan: k,
+                    kemungkinanLabel: LIKELIHOOD_META[k].label,
+                    dampak: d,
+                    dampakLabel: IMPACT_META[d].label,
+                    skorRisiko: score,
+                    levelRisiko: levelInfo.level,
+                    badgeBg: levelInfo.badgeBg,
+                    catatan: (currentNotes[item.id] || "").trim()
+                };
+            });
+
+            const avgK = itemsDetail.reduce((acc, x) => acc + x.kemungkinan, 0) / itemsDetail.length;
+            const avgD = itemsDetail.reduce((acc, x) => acc + x.dampak, 0) / itemsDetail.length;
+            const avgScore = itemsDetail.reduce((acc, x) => acc + x.skorRisiko, 0) / itemsDetail.length;
+
+            lastCompletedSubmission = {
+                pemda: "Pemerintah Kota Depok",
+                perangkatDaerah: "Kecamatan Pancoran Mas",
+                tahunPenilaian: 2027,
+                periodeRenstra: "2025-2029",
+                submittedAt: new Date().toISOString(),
+                responden: { name, role, unit },
+                ringkasan: {
+                    rataRataKemungkinan: Number(avgK.toFixed(2)),
+                    rataRataDampak: Number(avgD.toFixed(2)),
+                    rataRataSkorRisiko: Number(avgScore.toFixed(2))
+                },
+                penilaian: itemsDetail
+            };
+
+            renderSummaryView(lastCompletedSubmission);
+            document.getElementById("formViewSection").classList.add("hidden");
+            document.getElementById("summaryViewSection").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Ringkasan jawaban siap diunduh atau dicetak (PDF).");
+        }
+
+        function renderSummaryView(data) {
+            document.getElementById("summaryIdentityBox").innerHTML = `
+                <div><span class="text-slate-400 block">Nama Responden</span><strong class="text-slate-800">${escapeHtml(data.responden.name)}</strong></div>
+                <div><span class="text-slate-400 block">NIP / Jabatan</span><strong class="text-slate-800">${escapeHtml(data.responden.role)}</strong></div>
+                <div><span class="text-slate-400 block">Unit Kerja / Kelurahan</span><strong class="text-slate-800">${escapeHtml(data.responden.unit)}</strong></div>
+                <div><span class="text-slate-400 block">Waktu Pengisian</span><strong class="text-slate-800">${formatDateID(data.submittedAt)}</strong></div>
+            `;
+
+            document.getElementById("summaryAveragesBox").innerHTML = `
+                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/80">
+                    <div class="text-xs font-medium text-blue-700">Rata-rata Kemungkinan (K)</div>
+                    <div class="text-xl font-extrabold text-blue-950 mt-0.5">${data.ringkasan.rataRataKemungkinan.toFixed(2)} <span class="text-xs font-normal text-blue-700">/ 5.00</span></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
+                    <div class="text-xs font-medium text-indigo-700">Rata-rata Dampak (D)</div>
+                    <div class="text-xl font-extrabold text-indigo-950 mt-0.5">${data.ringkasan.rataRataDampak.toFixed(2)} <span class="text-xs font-normal text-indigo-700">/ 5.00</span></div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/80">
+                    <div class="text-xs font-medium text-amber-800">Rata-rata Besaran Risiko (K × D)</div>
+                    <div class="text-xl font-extrabold text-amber-950 mt-0.5">${data.ringkasan.rataRataSkorRisiko.toFixed(2)} <span class="text-xs font-normal text-amber-800">/ 25.00</span></div>
+                </div>
+            `;
+
+            document.getElementById("summaryTableBody").innerHTML = data.penilaian.map(row => `
+                <tr>
+                    <td class="py-3 px-3 text-center font-bold text-slate-700">${row.id}</td>
+                    <td class="py-3 px-3.5 align-top">
+                        <div class="text-[11px] font-semibold text-blue-700">${escapeHtml(row.tahap)}</div>
+                        <div class="text-xs font-bold text-slate-800 mt-0.5">${escapeHtml(row.risiko)}</div>
+                    </td>
+                    <td class="py-3 px-3.5 align-top font-medium text-slate-800">${escapeHtml(row.sebab)}</td>
+                    <td class="py-3 px-2.5 text-center font-extrabold text-blue-800">${row.kemungkinan}</td>
+                    <td class="py-3 px-2.5 text-center font-extrabold text-indigo-800">${row.dampak}</td>
+                    <td class="py-3 px-2.5 text-center font-extrabold text-slate-900">${row.skorRisiko}</td>
+                    <td class="py-3 px-3">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${row.badgeBg}">
+                            ${escapeHtml(row.levelRisiko)}
+                        </span>
+                    </td>
+                    <td class="py-3 px-3.5 text-xs text-slate-600">${row.catatan ? escapeHtml(row.catatan) : "-"}</td>
+                </tr>
+            `).join("");
+
+            lucide.createIcons();
+        }
+
+        function editCurrentSubmission() {
+            document.getElementById("summaryViewSection").classList.add("hidden");
+            document.getElementById("formViewSection").classList.remove("hidden");
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function startNewForm() {
+            currentSelections = {};
+            currentNotes = {};
+            lastCompletedSubmission = null;
+            document.getElementById("riskSurveyForm").reset();
+            document.getElementById("summaryViewSection").classList.add("hidden");
+            document.getElementById("formViewSection").classList.remove("hidden");
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            showToast("Form baru siap diisi.");
+        }
+
+        // ==========================================
+        // 4. DIRECT CLIENT-SIDE DOWNLOADS (CSV & JSON)
+        // ==========================================
+        function downloadSummaryCSV() {
+            if (!lastCompletedSubmission) return;
+            const d = lastCompletedSubmission;
+            const lines = [];
+            lines.push(`"KUESIONER PENILAIAN KEMUNGKINAN & DAMPAK RISIKO OPERASIONAL (FORM 3.c)"`);
+            lines.push(`"Instansi: ${d.pemda} - ${d.perangkatDaerah} (Tahun Penilaian ${d.tahunPenilaian})"`);
+            lines.push(`"Responden: ${d.responden.name} | NIP/Jabatan: ${d.responden.role} | Unit: ${d.responden.unit}"`);
+            lines.push(`"Waktu Pengisian: ${formatDateID(d.submittedAt)}"`);
+            lines.push("");
+            lines.push([
+                "No", "Tahap Kegiatan", "Uraian Risiko", "Uraian Sebab",
+                "Skor Kemungkinan (1-5)", "Kategori Kemungkinan",
+                "Skor Dampak (1-5)", "Kategori Dampak",
+                "Besaran Risiko (K x D)", "Level Risiko", "Catatan"
+            ].map(csvEscape).join(";"));
+
+            d.penilaian.forEach(row => {
+                lines.push([
+                    row.id, row.tahap, row.risiko, row.sebab,
+                    row.kemungkinan, row.kemungkinanLabel,
+                    row.dampak, row.dampakLabel,
+                    row.skorRisiko, row.levelRisiko, row.catatan
+                ].map(csvEscape).join(";"));
+            });
+
+            const safeSlug = sanitizeFileSlug(d.responden.name);
+            triggerFileDownload("\uFEFF" + lines.join("\r\n"), `Jawaban_Risiko_Form3c_${safeSlug}_2027.csv`, "text/csv;charset=utf-8;");
+            showToast("File CSV berhasil diunduh.");
+        }
+
+        function downloadSummaryJSON() {
+            if (!lastCompletedSubmission) return;
+            const safeSlug = sanitizeFileSlug(lastCompletedSubmission.responden.name);
+            triggerFileDownload(
+                JSON.stringify(lastCompletedSubmission, null, 2),
+                `Jawaban_Risiko_Form3c_${safeSlug}_2027.json`,
+                "application/json;charset=utf-8;"
+            );
+            showToast("File JSON berhasil diunduh.");
+        }
+
+        function triggerFileDownload(content, filename, mimeType) {
+            const blob = new Blob([content], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function csvEscape(val) {
+            return `"${String(val ?? "").replace(/"/g, '""')}"`;
+        }
+
+        function sanitizeFileSlug(str) {
+            return String(str || "responden").trim().replace(/[^a-zA-Z0-9_-]+/g, "_").replace(/^_+|_+$/g, "") || "responden";
+        }
+
+        // ==========================================
+        // 5. UI HELPERS
+        // ==========================================
+        function toggleGuide() {
+            guideVisible = !guideVisible;
+            const content = document.getElementById("guideContent");
+            const text = document.getElementById("guideToggleText");
+            const chevron = document.getElementById("guideChevron");
+            if (guideVisible) {
+                content.classList.remove("hidden");
+                text.textContent = "Sembunyikan";
+                chevron.style.transform = "rotate(0deg)";
+            } else {
+                content.classList.add("hidden");
+                text.textContent = "Tampilkan";
+                chevron.style.transform = "rotate(180deg)";
+            }
+        }
+
+        function switchGuideTab(tab) {
+            const btnL = document.getElementById("guideTabLikelihoodBtn");
+            const btnI = document.getElementById("guideTabImpactBtn");
+            const panelL = document.getElementById("guidePanelLikelihood");
+            const panelI = document.getElementById("guidePanelImpact");
+
+            if (tab === "likelihood") {
+                btnL.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-blue-700 text-white transition";
+                btnI.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                panelL.classList.remove("hidden");
+                panelL.classList.add("grid");
+                panelI.classList.add("hidden");
+                panelI.classList.remove("grid");
+            } else {
+                btnI.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-indigo-700 text-white transition";
+                btnL.className = "px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+                panelI.classList.remove("hidden");
+                panelI.classList.add("grid");
+                panelL.classList.add("hidden");
+                panelL.classList.remove("grid");
+            }
+        }
+
+        function openModal(title, bodyHtml, footerHtml) {
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalBody").innerHTML = bodyHtml;
+            document.getElementById("modalFooter").innerHTML = footerHtml;
+            const modal = document.getElementById("customModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("customModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function closeModalAndScroll(itemId) {
+            closeModal();
+            const el = document.getElementById(`question-card-${itemId}`);
+            if (el) {
+                el.scrollIntoView({ behavior: "smooth", block: "center" });
+                el.classList.add("ring-2", "ring-amber-500");
+                setTimeout(() => el.classList.remove("ring-2", "ring-amber-500"), 1800);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById("toastNotification");
+            document.getElementById("toastMessage").textContent = message;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            lucide.createIcons();
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 3000);
+        }
+
+        function formatDateID(iso) {
+            try {
+                return new Date(iso).toLocaleDateString("id-ID", {
+                    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+                });
+            } catch {
+                return iso;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
